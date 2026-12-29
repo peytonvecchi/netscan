@@ -22,4 +22,18 @@ One CSV file with one row per device:
 
 ## Usage
 
-TODO: add once the first milestone runs.
+```bash
+netscan.py [-h] subnet
+```
+
+`subnet`: subnet to scan in CIDR notation (e.g. 192.168.10.0/24 or 192.168.10.1/32). For a single host, use its IP address alone or with /32. Addresses with host bits set, such as 192.168.10.5/24, are rejected.
+
+Example:
+
+```bash
+# Linux and macOS
+python3 netscan.py 192.168.10.0/24
+
+# Windows
+python netscan.py 192.168.10.0/24
+```

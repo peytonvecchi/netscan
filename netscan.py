@@ -8,7 +8,11 @@ TIMEOUT = 0.01
 
 def get_argument():
    parser = argparse.ArgumentParser(description="Scan a given subnet for network devices")
-   parser.add_argument("subnet", help="subnet you wish to scan (e.g. 192.168.10.0/24 or 192.168.10.1/32)", type=ipaddress.IPv4Network)
+   parser.add_argument(
+       "subnet", 
+       help="subnet to scan in CIDR notation (e.g. 192.168.10.0/24 or 192.168.10.1/32). For a single host, use its IP address alone or with /32. Addresses with host bits set, such as 192.168.10.5/24, are rejected.",
+       type=ipaddress.IPv4Network
+    )
    return parser.parse_args().subnet
 
 def get_credentials():
