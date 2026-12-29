@@ -1,24 +1,42 @@
 import argparse
 import getpass
 import ipaddress
+import socket
+import sys
 
-def get_arguments():
+TIMEOUT = 0.01
+
+def get_argument():
    parser = argparse.ArgumentParser(description="Scan a given subnet for network devices")
-   parser.add_argument("ip", help="host or subnet you wish to scan (e.g. 192.168.0.1 or 192.168.10.0/24)", type=ipaddress.ip_interface)
-   return parser.parse_args()
+   parser.add_argument("subnet", help="subnet you wish to scan (e.g. 192.168.10.0/24 or 192.168.10.1/32)", type=ipaddress.IPv4Network)
+   return parser.parse_args().subnet
 
 def get_credentials():
    username = input("enter username used to log into network devices: ")
    password = getpass.getpass("enter password used to log into network devices: ")
    return (username, password)
 
+def scan_hosts(subnet):
+    for host in list(subnet.hosts()):
+        check_reachability_on_port_22(host)
+
+def check_reachability_on_port_22(ip):
+    try:
+        with socket.create_connection((f"{str(ip)}", 22), timeout=TIMEOUT) as sock:
+            print(f"{ip}: reachable on port 22")
+    except Exception as e:
+        print(f"{ip}: {e}")
+
 def main():
-   args = get_arguments()
-   credentials = get_credentials()
-   print(credentials)
-   print(args.ip)
+   subnet = get_argument()
+   scan_hosts(subnet)
+
 
 if __name__ == "__main__":
-    main()
+    try:
+       main()
+    except KeyboardInterrupt:
+        print("\nnetscan terminated")
+        sys.exit(130)
 
 
