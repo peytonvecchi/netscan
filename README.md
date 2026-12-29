@@ -4,8 +4,7 @@ A read-only network discovery tool for Cisco IOS devices. Give it a management
 subnet, and it finds the devices that answer on SSH, logs in to each one, and
 writes what it learns to a CSV file.
 
-> **Status:** early development. The features described here are planned and
-> don't work yet.
+> **Status:** early development. The features described here are planned and don't work yet.
 
 ## Output
 
